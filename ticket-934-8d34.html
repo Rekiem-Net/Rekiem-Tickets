@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket #934 · ~ ‹❗›   Reportes ~ — Rekiem Network</title>
+<link rel="icon" type="image/webp" href="https://rekiem-net.github.io/Rekiem-Tickets/assets/rekiem_logo.webp">
+<link rel="shortcut icon" href="https://rekiem-net.github.io/Rekiem-Tickets/assets/rekiem_logo.webp">
+<link rel="apple-touch-icon" href="https://rekiem-net.github.io/Rekiem-Tickets/assets/rekiem_logo.webp">
+<meta property="og:title" content="Ticket #934 · ~ ‹❗›   Reportes ~ — Rekiem Network">
+<meta property="og:image" content="https://rekiem-net.github.io/Rekiem-Tickets/assets/rekiem_logo.webp">
+<meta name="theme-color" content="#10b981">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0f1522;
+    --elevated: #151d2e;
+    --dc-bg: #1e222b;
+    --dc-embed: #262b36;
+    --border: rgba(148, 163, 184, 0.12);
+    --border-strong: rgba(148, 163, 184, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --emerald: #10b981;
+    --cyan: #06b6d4;
+    --danger: #f43f5e;
+    --amber: #f59e0b;
+    --blurple: #5865f2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(640px circle at 10% -5%, rgba(16, 185, 129, 0.11), transparent 60%),
+      radial-gradient(560px circle at 92% 0%, rgba(6, 182, 212, 0.09), transparent 55%);
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+
+  /* Header Card */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 32px -16px rgba(0,0,0,0.65);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--emerald), var(--cyan));
+    display: grid;
+    place-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #041310;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-title {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-sub {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-emerald { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.34); }
+  .pill-amber { background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.34); }
+  .pill-cyan { background: rgba(6,182,212,0.14); color: #22d3ee; border: 1px solid rgba(6,182,212,0.34); }
+
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--elevated);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: rgba(16,185,129,0.45); background: #1a2438; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--emerald), var(--cyan));
+    color: #041310;
+    border-color: transparent;
+    font-weight: 700;
+  }
+  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--emerald), var(--cyan)); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    padding-top: 16px;
+  }
+  .meta-box {
+    background: rgba(8, 12, 20, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .meta-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .meta-val {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .mini-av {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* Participants & Controls */
+  .toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: #0a0f1a;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 9px 13px;
+    color: var(--text);
+    font-size: 0.85rem;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--emerald); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fpill {
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .fpill:hover { color: var(--text); border-color: var(--border-strong); }
+  .fpill.active {
+    background: rgba(16,185,129,0.16);
+    color: #34d399;
+    border-color: rgba(16,185,129,0.45);
+  }
+  .participants {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .part-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 0.76rem;
+    color: var(--text);
+    transition: border-color .15s, background .15s;
+  }
+  .part-chip:hover, .part-chip.active {
+    border-color: var(--emerald);
+    background: rgba(16,185,129,0.12);
+  }
+  .part-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+  .part-tag { color: var(--dim); font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; }
+  .part-count { color: var(--muted); font-size: 0.7rem; font-weight: 700; }
+
+  /* Role pill */
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .role-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Discord Chat Stream */
+  .chat-card {
+    background: var(--dc-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .msg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 20px;
+    transition: background .12s;
+  }
+  .msg-row:hover { background: rgba(255, 255, 255, 0.025); }
+  .msg-av {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin-top: 2px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .msg-body { flex: 1; min-width: 0; }
+  .msg-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .msg-name { font-weight: 700; font-size: 0.94rem; }
+  .msg-at {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    color: var(--dim);
+  }
+  .tag-bot {
+    background: var(--blurple);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+  .tag-staff {
+    background: rgba(16,185,129,0.18);
+    color: #34d399;
+    border: 1px solid rgba(16,185,129,0.4);
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .msg-time {
+    font-size: 0.72rem;
+    color: var(--dim);
+    margin-left: 2px;
+  }
+  .msg-reply {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border-strong);
+  }
+  .msg-text {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg-edited { font-size: 0.68rem; color: var(--dim); margin-left: 5px; }
+
+  /* Discord inline formatting */
+  .dc-mention {
+    background: rgba(88, 101, 242, 0.24);
+    color: #c7d2fe;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .dc-role-mention {
+    padding: 0 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .dc-code {
+    background: #11151d;
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #cbd5e1;
+  }
+  .dc-pre {
+    background: #0d111a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 6px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    overflow-x: auto;
+    color: #e2e8f0;
+  }
+  .dc-emoji {
+    width: 1.3em;
+    height: 1.3em;
+    vertical-align: -0.25em;
+    object-fit: contain;
+  }
+  .dc-link { color: #38bdf8; text-decoration: none; }
+  .dc-link:hover { text-decoration: underline; }
+
+  /* Discord Embed */
+  .dc-embed {
+    margin-top: 8px;
+    background: var(--dc-embed);
+    border-left: 4px solid var(--emerald);
+    border-radius: 6px;
+    padding: 12px 14px;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dc-embed-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dc-embed-main { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+  .dc-embed-author { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: #e2e8f0; }
+  .dc-embed-author img { width: 20px; height: 20px; border-radius: 50%; }
+  .dc-embed-title { font-weight: 700; font-size: 0.94rem; color: #fff; }
+  .dc-embed-desc { font-size: 0.85rem; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+  .dc-embed-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .dc-embed-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .dc-field { grid-column: span 3; }
+  .dc-field.inline { grid-column: span 1; }
+  .dc-field-name { font-size: 0.78rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .dc-field-val { font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+  .dc-embed-img { max-width: 100%; max-height: 300px; border-radius: 8px; object-fit: cover; cursor: zoom-in; }
+  .dc-embed-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .dc-embed-footer img { width: 16px; height: 16px; border-radius: 50%; }
+
+  /* Attachments: Video, Image, Audio, File */
+  .att-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .att-video-card {
+    background: #111622;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 480px;
+    width: 100%;
+  }
+  .att-video-card video {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    background: #000;
+  }
+  .att-video-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 11px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .att-img-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    max-width: 360px;
+    cursor: zoom-in;
+    background: #0b0f19;
+  }
+  .att-img-wrap img { display: block; max-width: 100%; max-height: 260px; object-fit: cover; }
+  .att-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #111622;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+  }
+  .att-file:hover { border-color: var(--emerald); }
+  .att-audio {
+    background: #111622;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 8px 12px;
+    max-width: 360px;
+    width: 100%;
+  }
+  .att-audio audio { width: 100%; height: 34px; }
+
+  /* Reactions */
+  .reactions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .react-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--text);
+  }
+  .react-pill img { width: 16px; height: 16px; object-fit: contain; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 7, 14, 0.88);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+
+  /* State boxes */
+  .state-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .demo-banner {
+    background: rgba(6,182,212,0.10);
+    border: 1px solid rgba(6,182,212,0.32);
+    color: #a5f3fc;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 680px) {
+    .msg-row { padding: 10px 12px; gap: 10px; }
+    .msg-av { width: 34px; height: 34px; }
+    .dc-embed-fields { grid-template-columns: 1fr; }
+    .dc-field, .dc-field.inline { grid-column: span 1; }
+  }
+
+  .dc-comps { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .dc-comp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dc-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+    color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.08);
+    user-select: none; line-height: 1.2; cursor: default;
+  }
+  .dc-btn img { width: 16px; height: 16px; object-fit: contain; }
+  .dc-btn-primary, .dc-btn-blurple { background: #5865f2; }
+  .dc-btn-success, .dc-btn-green { background: #248046; }
+  .dc-btn-danger, .dc-btn-red { background: #da373c; }
+  .dc-btn-secondary, .dc-btn-grey, .dc-btn-gray, .dc-btn-link { background: #4e5058; }
+  .dc-btn-link { cursor: pointer; }
+  .dc-btn-link:hover { background: #6d6f78; }
+  .dc-btn-disabled { opacity: 0.55; }
+  .dc-select-box {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-width: 240px; max-width: 420px; padding: 8px 12px; border-radius: 6px;
+    background: #1e222b; border: 1px solid rgba(255,255,255,0.12);
+    color: #94a3b8; font-size: 0.82rem;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="state-box">Cargando transcripción de Rekiem Network…</div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Vista ampliada">
+</div>
+
+<script id="rekiem-embedded-data" type="application/json">{"version": 1, "ticket": {"numero": "934", "categoria": "~ ‹❗›   Reportes ~", "canal_nombre": "⛏️-apelacion-934", "servidor_nombre": "Rekiem Network", "servidor_icono": "https://cdn.discordapp.com/icons/1214549433039982693/712c11f3c18b2ae1eb633e8d111108a1.png?size=1024", "fecha_creacion": "2026-12-06 01:06", "fecha_cierre": "08/12/2026 07:04 MX", "duracion": "", "abierto_por_id": "1558559379022811158", "reclamado_por_id": "", "cerrado_por_id": "442061303817830461", "logo_oficial": "https://rekiem-net.github.io/Rekiem-Tickets/assets/rekiem_logo.webp"}, "users": {"1558559379022811158": {"id": "1558559379022811158", "display_name": "𝚁𝚎𝚐𝚘𝚛𝚇𝚣", "username": "regorxz", "avatar": "https://cdn.discordapp.com/avatars/1558559379022811158/91ad47b8e10e13d3076c02268df2c8f2.png?size=1024", "role_name": "👤▸ USUARIO", "role_color": "#c27c0e", "is_bot": false, "is_staff": false}, "442061303817830461": {"id": "442061303817830461", "display_name": "「ᴀᴅᴍɪɴ」Khalu", "username": "xkhalu", "avatar": "https://cdn.discordapp.com/guilds/1214549433039982693/users/442061303817830461/avatars/e8e639bc7e592ee4a43e066442c0e0fb.png?size=1024", "role_name": "🚨▸ ADMIN", "role_color": "#e50f46", "is_bot": false, "is_staff": true}, "1548231435985490032": {"id": "1548231435985490032", "display_name": "Rekiem Oficial", "username": "Rekiem Oficial", "avatar": "https://cdn.discordapp.com/avatars/1548231435985490032/be9bc38ed48abc2dce9d0a739ec93c65.png?size=1024", "role_name": "🌘 Rekiem Network 🌒", "role_color": "#44869b", "is_bot": true, "is_staff": true}, "1112971599906357330": {"id": "1112971599906357330", "display_name": "「ᴅᴄ-ᴀᴅᴍ」Jesus_rt", "username": "jesus_09gg", "avatar": "https://cdn.discordapp.com/avatars/1112971599906357330/5343fad98c3db855046f3cab30415b35.png?size=1024", "role_name": "➰▸ DC-ADMIN", "role_color": "#9b88fd", "is_bot": false, "is_staff": true}, "1373440912251945071": {"id": "1373440912251945071", "display_name": "「ᴅᴄ-ᴀᴅᴍ」*Losjuanes0921", "username": "losjuanes0921", "avatar": "https://cdn.discordapp.com/avatars/1373440912251945071/0c628f3ddc9710b6865e19439d646e77.png?size=1024", "role_name": "➰▸ DC-ADMIN", "role_color": "#9b88fd", "is_bot": false, "is_staff": true}, "792570981662064680": {"id": "792570981662064680", "display_name": "「ᴀᴅᴍɪɴ」Unapudu", "username": "unapudu", "avatar": "https://cdn.discordapp.com/guilds/1214549433039982693/users/792570981662064680/avatars/0251d41990bdadbfa0ee22602d9a69fa.png?size=1024", "role_name": "🚨▸ ADMIN", "role_color": "#e50f46", "is_bot": false, "is_staff": true}}, "roles": {"1569090926142558382": {"name": "Sapphire", "color": "#94a3b8"}, "1556096749846798467": {"name": "nuevo rol", "color": "#94a3b8"}, "1550934313715900508": {"name": "nuevo rol", "color": "#94a3b8"}, "1512527444828098560": {"name": "nuevo rol", "color": "#94a3b8"}, "1479942661828907241": {"name": "Scriptly", "color": "#94a3b8"}, "1370485917034352714": {"name": "Muted", "color": "#979c9f"}, "1220188941945274378": {"name": "🌎|➧ OTRO", "color": "#127209"}, "1547111746207092807": {"name": "🌎|➧ NORUEGA", "color": "#127209"}, "1220188939235889153": {"name": "🌎|➧ EUROPA", "color": "#127209"}, "1220188470257909811": {"name": "🌎|➧ MEXICO", "color": "#127209"}, "1220188944537354270": {"name": "🌎|➧ EL SALVADOR", "color": "#127209"}, "1220188945443455076": {"name": "🌎|➧ ANDORRA", "color": "#127209"}, "1220188946965860362": {"name": "🌎|➧ GUATEMALA", "color": "#127209"}, "1220188948303970374": {"name": "🌎|➧ PANAMA", "color": "#127209"}, "1220188957891891221": {"name": "🌎|➧ ESPAÑA", "color": "#127209"}, "1220188958449729667": {"name": "🌎|➧ USA", "color": "#127209"}, "1220188473030475837": {"name": "🌎|➧ BOLIVIA", "color": "#127209"}, "1220188475790463076": {"name": "🌎|➧ PARAGUAY", "color": "#127209"}, "1220188477828628571": {"name": "🌎|➧ URUGUAY", "color": "#127209"}, "1220188479934431332": {"name": "🌎|➧ ARGENTINA", "color": "#127209"}, "1220188491900784710": {"name": "🌎|➧ CHILE", "color": "#127209"}, "1220188491535614043": {"name": "🌎|➧ PERU", "color": "#127209"}, "1220188491724492952": {"name": "🌎|➧ ECUADOR", "color": "#127209"}, "1220188491976278156": {"name": "🌎|➧ COLOMBIA", "color": "#127209"}, "1220188491711905883": {"name": "🌎|➧ VENEZUELA", "color": "#127209"}, "1435528105153527943": {"name": "╾╾╾🌘• PAÍS •🌒╾╾", "color": "#206694"}, "1220188332353654824": {"name": "===[Paises]===", "color": "#94a3b8"}, "1220188214552428575": {"name": "🥚|➧ OTRO", "color": "#1abc9c"}, "1220188217010028644": {"name": "👧|➧ MUJER", "color": "#1abc9c"}, "1220188164119986177": {"name": "👦|➧ HOMBRE", "color": "#1abc9c"}, "1435528000295665735": {"name": "╾╾╾🌘• GÉNERO •🌒╾╾", "color": "#206694"}, "1220188131492495540": {"name": "===[Género]===", "color": "#94a3b8"}, "1434297042011816078": {"name": "🧔|➧ +30", "color": "#66bffa"}, "1434296351335911635": {"name": "👨|➧ +24", "color": "#66bffa"}, "1434295997219209327": {"name": "🧑|➧ +18", "color": "#66bffa"}, "1434295536931835966": {"name": "👦|➧ +10", "color": "#66bffa"}, "1435527830107590759": {"name": "╾╾╾🌘• EDAD •🌒╾╾", "color": "#206694"}, "1434295322359627847": {"name": "===[Edades]===", "color": "#ffffff"}, "1220188046973210645": {"name": "🔔|➧ BEDROCK", "color": "#e74c3c"}, "1220188013079036044": {"name": "🔔|➧ NO PREMIUM", "color": "#e74c3c"}, "1220187975036567563": {"name": "🔔|➧ PREMIUM", "color": "#e74c3c"}, "1435527400787148850": {"name": "╾╾╾🌘•TIPO DE CUENTA •🌒╾╾", "color": "#206694"}, "1217603975294222426": {"name": "╾╾╾ 🌘• INFORMACION •🌒╾╾", "color": "#94a3b8"}, "1220187921873899601": {"name": "===[Modo]===", "color": "#94a3b8"}, "1550935396517683210": {"name": "🎁|➧ Sorteos", "color": "#ee8b60"}, "1550934847181033596": {"name": "🎯|➧ Eventos", "color": "#ed4cee"}, "1550934533837164624": {"name": "🎮|➧ KEYALL", "color": "#4cee69"}, "1461251148219420723": {"name": "🌀|➧ Discord", "color": "#2438e9"}, "1434329965154926763": {"name": "🪂|➧ CupBox", "color": "#2ecc71"}, "1434330133052919838": {"name": "🪂|➧ ShowBox", "color": "#e91e63"}, "1552190176565006386": {"name": "⚔️|➧ FULLPVP", "color": "#ffcc00"}, "1434330203735330870": {"name": "🗺️|➧ SURVIVAL EARTH", "color": "#7cff00"}, "1434329888042520597": {"name": "💰|➧ GENS OP", "color": "#f1c40f"}, "1435526931629211800": {"name": "╾╾╾🌘• MODALIDADES •🌒╾╾", "color": "#206694"}, "1434329665383698535": {"name": "===[Modalidad Favorita]===", "color": "#94a3b8"}, "1435882994005966980": {"name": "🎀▸ D.MANAGER", "color": "#c025f5"}, "1435883756622839849": {"name": "✨▸ DC-SOPORTE", "color": "#1426ec"}, "1217551257724649563": {"name": "🏹▸ SkyWars", "color": "#94a3b8"}, "1217551349730771125": {"name": "⛓️▸ Prision", "color": "#94a3b8"}, "1217550838264758395": {"name": "🌲▸ SkyBlock", "color": "#94a3b8"}, "1217551166804852878": {"name": "⚔️▸ CUPBOX", "color": "#ee3333"}, "1333991559854821427": {"name": "⚔️▸ SHOWBOX", "color": "#06acda"}, "1552191918354604113": {"name": "⚔️▸ FULLPVP", "color": "#ffcc00"}, "1403766679569305610": {"name": "🌎▸ SURVIVAL EARTH", "color": "#7cff00"}, "1333991170396651610": {"name": "🔮▸ GENS OP", "color": "#ffdf07"}, "1435882675041865758": {"name": "🏮▸ GLOBAL", "color": "#fd1616"}, "1435881798067294248": {"name": "╾╾╾🌘• STAFF MODALIDADES •🌒╾╾", "color": "#94a3b8"}, "1217551420576763945": {"name": "===[Rol Modalidades Staff]===", "color": "#94a3b8"}, "1512527448800104539": {"name": "🏆|➧ TOP DINERO G-OP", "color": "#c27c0e"}, "1512527147489689772": {"name": "💰|➧ TOP ISLA G-OP", "color": "#f1c40f"}, "1512526991381889137": {"name": "╾╾╾🌘• TROFEOS TOP•🌒╾╾", "color": "#94a3b8"}, "1512525708566593748": {"name": "===[Roles TOP]===", "color": "#94a3b8"}, "1468150963738116169": {"name": "✔▸ VERIFICADO", "color": "#86cf38"}, "1214653246610743357": {"name": "👤▸ USUARIO", "color": "#c27c0e"}, "1340394738695671919": {"name": "☎️▸ POSTULANTE", "color": "#5188cc"}, "1438983296984944743": {"name": "🪙▸ CAPACITACIÓN", "color": "#e74c3c"}, "1218822461077061662": {"name": "🔆▸ MITICO", "color": "#644eaa"}, "1217550220821397506": {"name": "🔱▸ LEYENDA", "color": "#f4a2f0"}, "1217550330087215244": {"name": "⚜️▸ SUPREMO", "color": "#3498db"}, "1217550360315433030": {"name": "👑▸ REKIEM", "color": "#009779"}, "1512525867421536418": {"name": "🏆▸ TOPS", "color": "#f5b20a"}, "1217550497221836993": {"name": "===[Rangos Discord]===", "color": "#94a3b8"}, "1242239505638101086": {"name": "💎▸ BOOSTER", "color": "#f47fff"}, "1435019307468718142": {"name": "💎▸ LVL 1", "color": "#e564fc"}, "1435019667923275918": {"name": "💎▸ LVL 2", "color": "#cb22ff"}, "1435019675653374022": {"name": "💎▸ LVL 3", "color": "#ff0090"}, "1435019681831325769": {"name": "💎▸ LVL 4", "color": "#ff26e3"}, "1435019687963398284": {"name": "💎▸ LVL 5", "color": "#e443ff"}, "1435020062401761331": {"name": "💎▸ LVL 6", "color": "#f62bec"}, "1217551764652294224": {"name": "===[Roles Boosters]===", "color": "#94a3b8"}, "1217603076962127882": {"name": "📹▸ MINIYT", "color": "#ee3838"}, "1343830206217064448": {"name": "🎥▸ TIKTOKER", "color": "#080808"}, "1217602657573798039": {"name": "🎥▸ YOUTUBER", "color": "#ee3838"}, "1217602913254375474": {"name": "🎥▸ STREAMER", "color": "#5a2a92"}, "1217551882919084144": {"name": "===[Otros Rangos Rekiem]===", "color": "#94a3b8"}, "1215880850407690272": {"name": "Koya", "color": "#94a3b8"}, "1217600500581535805": {"name": "☢️|ᕗ CUARENTENA", "color": "#e91e63"}, "1217602727161499750": {"name": "===[Bots]===", "color": "#94a3b8"}, "1435020065585238017": {"name": "💼▸ CAPACITADOR", "color": "#7cffc2"}, "1507860931080622283": {"name": "🎤▸ ENTREVISTADOR", "color": "#ddfa7d"}, "1507862499150790787": {"name": "🔶▸ SSTEAM", "color": "#f08989"}, "1507862499729604699": {"name": "⛔▸ SSTOOLS", "color": "#a80505"}, "1217601219229646879": {"name": "👷▸ BUILDER", "color": "#c27c0e"}, "1217600946855739443": {"name": "👮▸ STAFF", "color": "#009432"}, "1217601175072018532": {"name": "🌀▸ SOPORTE-DC", "color": "#3eb0fc"}, "1537564470505771048": {"name": "✹▸ HELPER´S", "color": "#1ce200"}, "1435884794926989423": {"name": "⭐▸ P-HELPER", "color": "#6fff5c"}, "1217601405334978640": {"name": "⭐▸ HELPER", "color": "#1ce200"}, "1528104541592227880": {"name": "🔷▸ MOD -DC", "color": "#8b89ff"}, "1217601602731380736": {"name": "🌟▸ MOD", "color": "#c0a301"}, "1525544665468764260": {"name": "🎖️▸ STAFF MES", "color": "#f6c56a"}, "1542748548192411658": {"name": "➰▸ DC-ADMIN", "color": "#9b88fd"}, "1217602097160126524": {"name": "🚨▸ JR-ADMIN", "color": "#55caf5"}, "1557171043183886386": {"name": "📷▸ FAMOSO", "color": "#ff00ee"}, "1217602215481442355": {"name": "🛠️▸ CONFIG", "color": "#fc7000"}, "1366955853726486538": {"name": "⚙️▸ D-MANAGER", "color": "#4a26ff"}, "1217601932873568376": {"name": "🚨▸ ADMIN", "color": "#e50f46"}, "1491519011534667957": {"name": "👑▸ OWNER", "color": "#ffca36"}, "1217602032777826454": {"name": "⚜️▸ FOUNDER", "color": "#ff0000"}, "1217601074924359821": {"name": "===[Rangos Staff]===", "color": "#94a3b8"}, "1511553494962929748": {"name": "Embed Generator", "color": "#94a3b8"}, "1435884745253851227": {"name": "🌒🌒", "color": "#94a3b8"}, "1220578151428522014": {"name": "🌘 Rekiem Network 🌒", "color": "#44869b"}, "1552861186737971284": {"name": "TTS Rekiem", "color": "#94a3b8"}, "1217549317108400180": {"name": "🔌▸ BOT", "color": "#007e94"}, "1551106967911530526": {"name": "🎂▸ Cumpleaños", "color": "#ff5def"}, "1548234513124036611": {"name": "🎃 Rekiem Oficial", "color": "#94a3b8"}, "1218651399974289519": {"name": "🌒", "color": "#94a3b8"}, "1217603450611961907": {"name": "OP", "color": "#94a3b8"}}, "channels": {"1217610941756080290": "📄┃registros-1", "1533278304713314434": "╰📜┃postulantes", "1404209256944636027": "🔰┃off-topic", "1578940736185958430": "⛏️-apelacion-934", "1217606058919460875": "❰📜❱▹reglas", "1291598044135034953": "⏳┃ausencias", "1359379336343326871": "📛┃evidencias-screen-sharee", "1370054472423964863": "💬┃chat-staff", "1434221316528930949": "🏆┃logs-rk", "1553174327351050350": "🎮┃ Eventos Rekiem", "1463264501926465647": "~ ‹🕸️›   Pendientes ~", "1434263620610555985": "❰🎓❱▹guía-modalidades", "1555743798309556255": "🕕┃actividad", "1367939803621888021": "⏰┃pendientes", "1214633187477557318": "❰🙌❱▹bienvenida", "1338936841335734375": "📜┃puntos-reunion", "1535457960237596752": "╰📛・warn", "1486011637893955614": "❰🔧❱▹mods-launchers", "1463997373695922374": "🔗┃staff-comandos", "1337089316450734110": "👮┃equipo-staff", "1355610020850438184": "📜┃resumen-reunion", "1217608690115285012": "📸┃galeria", "1547051505704509480": "📢┃anuncio-capacitación", "1434658658003980288": "《🎵》música-Trío 1", "1348702601952362536": "👮┃comandos-adm", "1435753636985569373": "📢┃anuncio-postulantes", "1263882446101807285": "🔊┃ Dúo", "1389981464141107264": "✔️┃updates-staff", "1311080682797273280": "💵┃comercio", "1338926430913826949": "🏟️ | Staff Eventos", "1435739420933488682": "📛┃evidencias-warn-kick", "1435730033196142623": "🔉┃Admin Trabajando", "1342622590065446974": "Entrevista", "1463998105191190651": "🔰┃sanciones-discord-admin", "1435727792171122688": "🙋‍♂️┃asistencias", "1217611501779812352": "📄┃calificacion", "1232086561278136340": "❰📌❱▹staff-applies", "1217609287359139932": "🎫┃tickets", "1232465477742100510": "❰🎯❱▹eventos", "1217610631419789342": "📣┃anuncios", "1548326219420803112": "❰🎉❱▹sorteos", "1548154253049204880": "❰📝❱▹encuestas", "1291598183360888924": "— ‹🎙️›   Llamaditas —", "1480727971428958299": "❰🕵️‍♀️❱▹vinculación", "1291943293097218169": "🏹┃reclutamiento", "1217606015999148135": "❰📢❱▹anuncios", "1464160096039862414": "— ‹💼›   Info Administración —", "1435726092638883880": "— ‹💾›   Reuniones —", "1575295683060310026": "🚨-reporte-887", "1354698449148448938": "❰🎂❱▹actualizaciones", "1434658436263444591": "《🎵》música-Dúo 1", "1435732222593335326": "📦┃rollbacks", "1435724984772460624": "— ‹📻›   Staff Voz —", "1435725509039362109": "— ‹🗞️›   Importante Staff —", "1475519598685196369": "🤔┃ayuda-staff", "1404209535131844709": "🧩┃pruebas-booster", "1578999793827586138": "🛠️-soporte-938", "1435727075838398555": "— ‹💽›   Sanciones Staff —", "1466162791114215494": "🔅┃off-topic", "1347092210323165216": "🧩┃información", "1217609136821502155": "❓┃preguntas", "1214632806483763210": "— ‹📍›   Importante —", "1342622728468824124": "Sala Espera", "1435732807338037410": "📕┃historial-staff", "1217611438835892344": "📄┃registro-tickets", "1434658105190514810": "《🎵》música-Público 1", "1214549433039982695": "— ‹⛑️›   Soporte —", "1215878834826510367": "~ ‹🎫›   General ~", "1434274560563351552": "🗺️┃chat-suvival-earth", "1434219687444742274": "🔔┃automod-logs", "1532911289121378444": "🏅┃tops-dc", "1436085410223755376": "🔊┃ Trio", "1434270072590958662": "《💰》chat-gens-op", "1548327201341178018": "🔮┃boosters", "1219006739693703168": "✅┃actualizaciones-dc", "1348005586784092253": "👮 |   Administración", "1214549845759627335": "👑┃Java IP : rekiem.net", "1436085508928307210": "🔊┃ Cuarteto", "1556055815201235044": "⚔️┃chat-full-pvp", "1354515707554959612": "❰🔴❱▹media", "1291597953676480544": "📛┃evidencias-ban", "1518287474701369587": "🔧┃dc-config", "1578308872655994993": "🚨-reporte-926", "1291597981388111892": "🧩┃bugs", "1434274831217463306": "《🪂》chat-box-pvp", "1511222358709506219": "╰📛・strikes", "1217611882437935194": "🕵┃moderador", "1434263314929815604": "❰🔆❱▹roles", "1434657258633035776": "— ‹🧨› Rekiem Network —", "1435485332014632980": "~ ‹❗›   Reportes ~", "1555724637692756062": "💰┃economía", "1571357050943049820": "🚨-reporte-863", "1217605930972090529": "🚨┃▹informacion", "1435730437300555816": "🔉┃ Staff Música", "1435730271197462638": "🔉┃ Staff AFK", "1214557143769026591": "— ‹🤖›   Sugerencias —", "1214549433039982694": "— ‹🪁›   Chats —", "1493478514966532176": "♀️┃registros-2", "1221293139051151420": "🎫┃sugerencias", "1434276777571778820": "— ‹🦦›   Reclutamiento/Comercio —", "1361550652190494830": "📛┃evidencias-mute", "1217608897179684944": "🚀┃boost-info", "1480703576153264370": "❰🎨❱▹cmd", "1434261080481337534": "❰📑❱▹texto-guías", "1294431822326796288": "📓┃informes-staff", "1334408158545838132": "🚀┃Puerto: 19132", "1217611590099144805": "👮┃administradores", "1548159479152119808": "💵┃donadores", "1214629872329171024": "— ‹🎯›   Área Administración —", "1404208843675799793": "— ‹💎›   Boosters —", "1434240166125506572": "— ‹🕯️›   Información —", "1543418180238708886": "🎂┃cumpleaños", "1484113955403333642": "— ‹🗃️›   Canales inactivos —", "1435729662717329526": "🔉┃Trabajando", "1542698989164699718": "❰☀️❱▹verano", "1435016481384697957": "📄┃logs-bosster", "1340394397665067179": "— ‹📏›   Postulaciones —", "1573181800891682857": "⛏️-apelacion-879", "1572726154857807943": "⛏️-apelacion-872", "1217600833210810399": "🚀┃Bd IP: bd.rekiem.net", "1435485687439687811": "~ ‹🔒›   Administración ~", "1291598419051417701": "❰👀❱▹spoilers", "1338926330078691480": "🔬 | Reunion Staff", "1214627910296801321": "— ‹🎚️›   Área Staff —", "1528261130684727436": "📈┃niveles", "1440395640499863572": "Capacitación", "1436085654286241862": "🔊┃ Público 02", "1217607762603675658": "💬┃general", "1291590820801282068": "— ‹🗃️›   Logs —", "1546226816656605275": "╰📜┃capacitaciones", "1533566662417322084": "⚠️┃registros-3", "1436085625785946174": "🔊┃ Público 01", "1218283230009233428": "👷┃configuración", "1435830186846191727": "🚫┃reportes", "1483483548966060136": "🔉┃ Screen-Share", "1579269826038464635": "⚠️-bug-943"}, "messages": [{"id": "1578940738111021057", "author_id": "1548231435985490032", "timestamp": "05/12/2026 19:06", "content": "Bienvenid@ <@1558559379022811158> al Sistema de Apelaciones de Rekiem Network <:RekiemLogo:1219050150090113155> serás atendido por <@&1528104541592227880>", "edited": false, "reply_to": null, "embeds": [{"title": "", "description": "⛏️❯  **Información de la Apelación:** #934\n\n**1❯ Nick:**\nturbomax13\n\n**2❯ Staff Qué te sancionó:**\nxkhalu\n\n**3❯ Modalidad:**\nPor incumplir las normas\n\n**4❯ ¿Por qué deberíamos retirar su sanción?:**\nPor favor\n\n⚙️ ¡**RECUERDA**! Deberás esperar a que la administración disponible atienda tu caso.", "color": "#3ac2a7", "author": null, "thumbnail": "https://i.imgur.com/zDKwbkn.png", "image": "", "fields": [], "footer": {"text": "rekiem.net ⊁ Java & Bedrock", "icon_url": "https://i.imgur.com/zDKwbkn.png"}}], "attachments": [], "components": [[{"kind": "button", "label": "Cerrar Ticket", "emoji": "🔒", "emoji_url": "", "style": "danger", "url": "", "disabled": false}, {"kind": "button", "label": "Reclamar Ticket", "emoji": "👋", "emoji_url": "", "style": "success", "url": "", "disabled": false}]], "reactions": []}, {"id": "1578940831472025641", "author_id": "1558559379022811158", "timestamp": "05/12/2026 19:07", "content": "Buenas noches puedo hablar con xkhalu por favor", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1578941650057830482", "author_id": "1558559379022811158", "timestamp": "05/12/2026 19:10", "content": "<@1112971599906357330>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1578967199773757520", "author_id": "1558559379022811158", "timestamp": "05/12/2026 20:51", "content": "<@1373440912251945071>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1578967234825552043", "author_id": "1558559379022811158", "timestamp": "05/12/2026 20:52", "content": "Hola puedo hablar con xkhalu", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579007095804797019", "author_id": "792570981662064680", "timestamp": "05/12/2026 23:30", "content": "Hola <@1558559379022811158>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579007121201045545", "author_id": "792570981662064680", "timestamp": "05/12/2026 23:30", "content": "Envía la captura de tu sanción", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579012631086235648", "author_id": "1558559379022811158", "timestamp": "05/12/2026 23:52", "content": "", "edited": false, "reply_to": {"author_name": "「ᴀᴅᴍɪɴ」Unapudu", "snippet": "Envía la captura de tu sanción"}, "embeds": [], "attachments": [{"type": "image", "filename": "image0.png", "size": 594033, "url": "https://rekiem-net.github.io/Rekiem-Tickets/assets/8d34/7_0.png"}], "components": [], "reactions": []}, {"id": "1579012726926217247", "author_id": "1558559379022811158", "timestamp": "05/12/2026 23:52", "content": "Yo sé que lo hice mal no lo vuelvo hacer", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579012937333350452", "author_id": "1558559379022811158", "timestamp": "05/12/2026 23:53", "content": "Y yo nunca le dije nada a el", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579012956404850689", "author_id": "1558559379022811158", "timestamp": "05/12/2026 23:53", "content": "Lo prometo", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579015735441887284", "author_id": "792570981662064680", "timestamp": "06/12/2026 00:04", "content": "Hola turbomax12", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579015744497258600", "author_id": "792570981662064680", "timestamp": "06/12/2026 00:04", "content": "Buenas!", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579016569487626390", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:08", "content": "Hola buenas", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579016681739788432", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:08", "content": "Hola pudu", "edited": false, "reply_to": {"author_name": "「ᴀᴅᴍɪɴ」Unapudu", "snippet": "Hola turbomax12"}, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579016801994407947", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:09", "content": "Mi otra cuenta me olvidé del correo <:CatSad:1435165157146759198>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579016858084966471", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:09", "content": "Como estás pudú", "edited": false, "reply_to": {"author_name": "「ᴀᴅᴍɪɴ」Unapudu", "snippet": "Hola turbomax12"}, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579018241643122709", "author_id": "792570981662064680", "timestamp": "06/12/2026 00:14", "content": "Tu sanción va en relación a que, cuando eras staff, le mencionaste información que podías acceder con los canales del staff", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579018254121308191", "author_id": "792570981662064680", "timestamp": "06/12/2026 00:14", "content": "al otro jugador", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579018534598475788", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:15", "content": "Enserio yo no le dije nada que", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579018653633085461", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:16", "content": "Creeme pudu", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579019010417098783", "author_id": "1558559379022811158", "timestamp": "06/12/2026 00:17", "content": "<:CatSad:1435165157146759198>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579163308001329283", "author_id": "1558559379022811158", "timestamp": "06/12/2026 09:51", "content": "Por favor quitemen el ban", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579337166117543957", "author_id": "1558559379022811158", "timestamp": "06/12/2026 21:22", "content": "Enserio yo nunca le dije nada sobre el staff", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579547061102317721", "author_id": "1558559379022811158", "timestamp": "07/12/2026 11:16", "content": "<@1112971599906357330> hola buenas puedo hablar con xkhalu", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579622233620611223", "author_id": "1558559379022811158", "timestamp": "07/12/2026 16:14", "content": "🙁", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579685105167896577", "author_id": "1558559379022811158", "timestamp": "07/12/2026 20:24", "content": "Ya cierren el ticket como va ustedes no me van a responder", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579685165578584208", "author_id": "1558559379022811158", "timestamp": "07/12/2026 20:24", "content": ":v", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579685347799998635", "author_id": "1558559379022811158", "timestamp": "07/12/2026 20:25", "content": "Gracias por tu tiempo pudu que les vaya bien:v", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579685371028054098", "author_id": "1558559379022811158", "timestamp": "07/12/2026 20:25", "content": "<:CatSad:1435165157146759198>", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579845926552477798", "author_id": "442061303817830461", "timestamp": "08/12/2026 07:03", "content": "<@1558559379022811158> Hola", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579845953056280587", "author_id": "442061303817830461", "timestamp": "08/12/2026 07:03", "content": "Ya te explicaron el motivo del mismo", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}, {"id": "1579845975399469107", "author_id": "442061303817830461", "timestamp": "08/12/2026 07:03", "content": "Dicho ello, Cierro ticket", "edited": false, "reply_to": null, "embeds": [], "attachments": [], "components": [], "reactions": []}]}</script>
+<script>
+(function () {
+    let state = { data: null, search: "", filter: "all", authorId: "" };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtBytes(n) {
+    n = Number(n || 0);
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+
+  function defaultAvatar(uid) {
+    try { return "https://cdn.discordapp.com/embed/avatars/" + Number((BigInt(uid) >> 22n) % 6n) + ".png"; }
+    catch (_) { return "https://cdn.discordapp.com/embed/avatars/0.png"; }
+  }
+
+  function renderMarkdown(raw, data) {
+    if (!raw) return "";
+    let s = esc(raw);
+    const users = data.users || {};
+    const roles = data.roles || {};
+    const channels = data.channels || {};
+
+    s = s.replace(/```(?:\w+\n)?([\s\S]*?)```/g, function (_, code) {
+      return '<pre class="dc-pre">' + code.trim() + "</pre>";
+    });
+    s = s.replace(/`([^`\n]+)`/g, '<code class="dc-code">$1</code>');
+    s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/&lt;(a?):([a-zA-Z0-9_]+):(\d+)&gt;/g, function (_, anim, name, id) {
+      const ext = anim ? "gif" : "png";
+      const logoFallback = (data.ticket && data.ticket.logo_oficial) ? data.ticket.logo_oficial : "";
+      const isRekiem = /rekiem/i.test(name || "");
+      const srcUrl = (isRekiem && logoFallback) ? logoFallback : ("https://cdn.discordapp.com/emojis/" + id + "." + ext + "?size=48");
+      return '<img class="dc-emoji" src="' + esc(srcUrl) + '" alt=":' + esc(name) + ':" title=":' + esc(name) + ':" onerror="this.style.display=\'none\'">';
+    });
+    s = s.replace(/&lt;@&amp;(\d+)&gt;/g, function (_, rid) {
+      const r = roles[rid];
+      const name = r ? r.name : ("rol-" + rid);
+      const col = (r && r.color && r.color !== "#000000") ? r.color : "#818cf8";
+      return '<span class="dc-role-mention" style="color:' + esc(col) + ';background:' + esc(col) + '22;border-color:' + esc(col) + '55">@' + esc(name) + '</span>';
+    });
+    s = s.replace(/&lt;@!?(\d+)&gt;/g, function (_, uid) {
+      const u = users[uid];
+      const handle = u ? (u.username || u.display_name) : ("usuario-" + uid);
+      const tip = (u && u.display_name) ? (' title="' + esc(u.display_name) + '"') : '';
+      return '<span class="dc-mention"' + tip + '>@' + esc(handle) + '</span>';
+    });
+    s = s.replace(/&lt;#(\d+)&gt;/g, function (_, cid) {
+      const cname = channels[cid] || ("canal-" + cid);
+      return '<span class="dc-mention">#' + esc(cname) + '</span>';
+    });
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_\n]+)__/g, "<u>$1</u>");
+    s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+    s = s.replace(/~~([^~\n]+)~~/g, "<s>$1</s>");
+    s = s.replace(/\n/g, "<br>");
+    return s;
+  }
+
+  function renderRoleBadge(name, color) {
+    if (!name) return "";
+    const col = /^#[0-9a-fA-F]{6}$/.test(color || "") ? color : "#94a3b8";
+    return '<span class="role-badge" style="color:' + col + ";background:" + col + "1c;border-color:" + col + '55"><span class="role-dot" style="background:' + col + '"></span>' + esc(name) + "</span>";
+  }
+
+  function renderEmbed(emb, data) {
+    const col = /^#[0-9a-fA-F]{6}$/.test(emb.color || "") ? emb.color : "#10b981";
+    const fields = Array.isArray(emb.fields) ? emb.fields : [];
+    const fieldsHtml = fields.length
+      ? '<div class="dc-embed-fields">' + fields.map(function (f) {
+          return '<div class="dc-field ' + (f.inline ? "inline" : "") + '">' +
+            '<div class="dc-field-name">' + renderMarkdown(f.name || "", data) + "</div>" +
+            '<div class="dc-field-val">' + renderMarkdown(f.value || "", data) + "</div></div>";
+        }).join("") + "</div>"
+      : "";
+    const footer = emb.footer && (emb.footer.text || emb.footer);
+    const footerIcon = emb.footer && emb.footer.icon_url;
+    return '<div class="dc-embed" style="border-left-color:' + esc(col) + '">' +
+      '<div class="dc-embed-head"><div class="dc-embed-main">' +
+      (emb.author && emb.author.name ? '<div class="dc-embed-author">' + (emb.author.icon_url ? '<img src="' + esc(emb.author.icon_url) + '" alt="">' : "") + esc(emb.author.name) + "</div>" : "") +
+      (emb.title ? '<div class="dc-embed-title">' + renderMarkdown(emb.title, data) + "</div>" : "") +
+      (emb.description ? '<div class="dc-embed-desc">' + renderMarkdown(emb.description, data) + "</div>" : "") +
+      "</div>" +
+      (emb.thumbnail ? '<img class="dc-embed-thumb" src="' + esc(emb.thumbnail) + '" alt="" onerror="this.style.display=\'none\'">' : "") +
+      "</div>" +
+      fieldsHtml +
+      (emb.image ? '<img class="dc-embed-img" src="' + esc(emb.image) + '" alt="" onclick="window.__openLightbox(this.src)" onerror="this.style.display=\'none\'">' : "") +
+      (footer ? '<div class="dc-embed-footer">' + (footerIcon ? '<img src="' + esc(footerIcon) + '" alt="" onerror="this.style.display=\'none\'">' : "") + "<span>" + esc(footer) + "</span></div>" : "") +
+      "</div>";
+  }
+
+  
+  function renderComponents(rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return '<div class="dc-comps">' + rows.map(function (row) {
+      if (!Array.isArray(row) || !row.length) return "";
+      return '<div class="dc-comp-row">' + row.map(function (it) {
+        if (it.kind === "select") {
+          return '<div class="dc-select-box"><span>' + esc(it.placeholder || "Seleccionar...") + '</span><span>▾</span></div>';
+        }
+        const st = String(it.style || "secondary").toLowerCase();
+        const cls = "dc-btn dc-btn-" + esc(st) + (it.disabled ? " dc-btn-disabled" : "");
+        const em = it.emoji_url
+          ? '<img src="' + esc(it.emoji_url) + '" alt="">'
+          : (it.emoji ? '<span>' + esc(it.emoji) + '</span>' : '');
+        const inner = em + (it.label ? '<span>' + esc(it.label) + '</span>' : '');
+        if (it.url && /^https?:\/\//i.test(it.url)) {
+          return '<a class="' + cls + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + inner + ' ↗</a>';
+        }
+        return '<span class="' + cls + '">' + inner + '</span>';
+      }).join("") + '</div>';
+    }).join("") + '</div>';
+  }
+
+  function renderAttachment(att) {
+    const url = att.url || "";
+    const name = att.filename || "archivo";
+    if (att.type === "video") {
+      return '<div class="att-video-card">' +
+        '<video controls preload="metadata" src="' + esc(url) + '"></video>' +
+        '<div class="att-video-bar"><span>🎬 ' + esc(name) + " · " + fmtBytes(att.size) + '</span><a class="dc-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Abrir ↗</a></div></div>';
+    }
+    if (att.type === "image") {
+      return '<div class="att-img-wrap" onclick="window.__openLightbox(\'' + esc(url) + '\')">' +
+        '<img src="' + esc(url) + '" alt="' + esc(name) + '" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>';
+    }
+    if (att.type === "audio") {
+      return '<div class="att-audio"><div style="font-size:0.74rem;color:var(--muted);margin-bottom:4px">🎵 ' + esc(name) + '</div><audio controls src="' + esc(url) + '"></audio></div>';
+    }
+    return '<a class="att-file" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span>📎</span><span><strong>' + esc(name) + '</strong><br><span style="font-size:0.72rem;color:var(--muted)">' + fmtBytes(att.size) + "</span></span></a>";
+  }
+
+  function render() {
+    const data = state.data;
+    const app = document.getElementById("app");
+    if (!data) return;
+    const t = data.ticket || {};
+    const users = data.users || {};
+    const msgs = Array.isArray(data.messages) ? data.messages : [];
+
+    const countsByAuthor = {};
+    msgs.forEach(function (m) {
+      countsByAuthor[m.author_id] = (countsByAuthor[m.author_id] || 0) + 1;
+    });
+
+    const q = state.search.trim().toLowerCase();
+    const filtered = msgs.filter(function (m) {
+      const u = users[m.author_id] || {};
+      if (state.authorId && String(m.author_id) !== String(state.authorId)) return false;
+      if (state.filter === "staff" && !u.is_staff) return false;
+      if (state.filter === "media" && !(m.attachments && m.attachments.length)) return false;
+      if (state.filter === "embeds" && !(m.embeds && m.embeds.length)) return false;
+      if (q) {
+        const hay = [
+          m.content || "",
+          u.display_name || "",
+          u.username || "",
+          (m.embeds || []).map(function (e) { return (e.title || "") + " " + (e.description || ""); }).join(" "),
+          (m.attachments || []).map(function (a) { return a.filename || ""; }).join(" ")
+        ].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    const opener = users[t.abierto_por_id] || {};
+    const closer = users[t.cerrado_por_id] || {};
+    const claimer = users[t.reclamado_por_id] || {};
+    const partList = Object.keys(countsByAuthor).sort(function (a, b) {
+      return countsByAuthor[b] - countsByAuthor[a];
+    });
+
+    app.innerHTML =
+      (data.demo ? '<div class="demo-banner"><span>👁️ <strong>Modo Vista Previa:</strong> abre este visor con <code>?id=GIST_ID</code> desde tu GitHub Pages para cargar cualquier ticket real en vivo.</span></div>' : "") +
+      '<section class="hero">' +
+        '<div class="hero-top">' +
+          '<div class="brand">' +
+            '<div class="brand-icon">' + ((t.logo_oficial || t.servidor_icono) ? '<img src="' + esc(t.logo_oficial || t.servidor_icono) + '" alt="Rekiem">' : "RN") + "</div>" +
+            '<div><h1 class="brand-title">' + esc(t.servidor_nombre || "Rekiem Network") + ' <span class="pill pill-emerald">Ticket #' + esc(t.numero || "000") + '</span> <span class="pill pill-cyan">' + esc(t.categoria || "Soporte") + "</span></h1>" +
+            '<p class="brand-sub">Canal <code>#' + esc(t.canal_nombre || "ticket") + "</code> · " + msgs.length + " mensaje(s) archivados</p></div>" +
+          "</div>" +
+          '<div class="hero-actions">' +
+            '<button class="btn" onclick="window.__copyUrl()">🔗 Copiar link</button>' +
+            
+          "</div>" +
+        "</div>" +
+        '<div class="meta-grid">' +
+          '<div class="meta-box"><div class="meta-label">Abierto por</div><div class="meta-val">' +
+            '<img class="mini-av" src="' + esc(opener.avatar || defaultAvatar(t.abierto_por_id)) + '" alt="">' +
+            '<span style="color:' + esc(opener.role_color || "#f1f5f9") + '">' + esc(opener.display_name || t.abierto_por_id || "Usuario") + "</span>" +
+            (opener.username ? '<span class="part-tag">@' + esc(opener.username) + "</span>" : "") +
+          "</div></div>" +
+          (t.reclamado_por_id ? '<div class="meta-box"><div class="meta-label">Reclamado por</div><div class="meta-val">' +
+            '<img class="mini-av" src="' + esc(claimer.avatar || defaultAvatar(t.reclamado_por_id)) + '" alt="">' +
+            '<span style="color:' + esc(claimer.role_color || "#f1f5f9") + '">' + esc(claimer.username ? ("@" + claimer.username) : (claimer.display_name || t.reclamado_por_id)) + "</span>" +
+            (claimer.display_name && claimer.username && claimer.display_name !== claimer.username ? '<span class="part-tag">' + esc(claimer.display_name) + "</span>" : "") +
+          "</div></div>" : "") +
+          '<div class="meta-box"><div class="meta-label">Cerrado por</div><div class="meta-val">' +
+            '<img class="mini-av" src="' + esc(closer.avatar || defaultAvatar(t.cerrado_por_id)) + '" alt="">' +
+            '<span style="color:' + esc(closer.role_color || "#f1f5f9") + '">' + esc(closer.display_name || t.cerrado_por_id || "Staff") + "</span>" +
+            (closer.username ? '<span class="part-tag">@' + esc(closer.username) + "</span>" : "") +
+          "</div></div>" +
+          '<div class="meta-box"><div class="meta-label">Apertura</div><div class="meta-val">📅 ' + esc(t.fecha_creacion || "—") + "</div></div>" +
+          '<div class="meta-box"><div class="meta-label">Cierre y duración</div><div class="meta-val">🔒 ' + esc(t.fecha_cierre || "—") + (t.duracion ? ' <span class="pill pill-amber">' + esc(t.duracion) + "</span>" : "") + "</div></div>" +
+        "</div>" +
+      "</section>" +
+
+      '<section class="toolbar">' +
+        '<div class="toolbar-row">' +
+          '<input class="search-input" id="q-search" placeholder="🔍 Buscar texto, usuario, archivo o embed..." value="' + esc(state.search) + '">' +
+          '<div class="filter-pills">' +
+            '<button class="fpill ' + (state.filter === "all" ? "active" : "") + '" onclick="window.__setFilter(\'all\')">Todos (' + msgs.length + ")</button>" +
+            '<button class="fpill ' + (state.filter === "staff" ? "active" : "") + '" onclick="window.__setFilter(\'staff\')">🛡️ Staff</button>' +
+            '<button class="fpill ' + (state.filter === "media" ? "active" : "") + '" onclick="window.__setFilter(\'media\')">🎬 Videos / Fotos</button>' +
+            '<button class="fpill ' + (state.filter === "embeds" ? "active" : "") + '" onclick="window.__setFilter(\'embeds\')">📎 Embeds</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="participants">' +
+          '<span style="font-size:0.74rem;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:0.05em">Participantes:</span>' +
+          partList.map(function (uid) {
+            const u = users[uid] || { id: uid, display_name: uid, username: "", avatar: defaultAvatar(uid), role_color: "#f1f5f9" };
+            const act = String(state.authorId) === String(uid);
+            return '<button class="part-chip ' + (act ? "active" : "") + '" onclick="window.__toggleAuthor(\'' + esc(uid) + '\')">' +
+              '<img src="' + esc(u.avatar || defaultAvatar(uid)) + '" alt="" onerror="this.src=\'' + defaultAvatar(uid) + '\'">' +
+              '<span style="font-weight:600;color:' + esc(u.role_color || "#f1f5f9") + '">' + esc(u.display_name || uid) + "</span>" +
+              (u.username ? '<span class="part-tag">@' + esc(u.username) + "</span>" : "") +
+              '<span class="part-count">(' + countsByAuthor[uid] + ")</span></button>";
+          }).join("") +
+        "</div>" +
+      "</section>" +
+
+      '<section class="chat-card">' +
+        (filtered.length ? filtered.map(function (m) {
+          const u = users[m.author_id] || { id: m.author_id, display_name: m.author_id, username: "", avatar: defaultAvatar(m.author_id), role_color: "#f1f5f9" };
+          const nameColor = /^#[0-9a-fA-F]{6}$/.test(u.role_color || "") ? u.role_color : "#f1f5f9";
+          const embedsHtml = (m.embeds || []).map(function (e) { return renderEmbed(e, data); }).join("");
+          const attsHtml = (m.attachments || []).length ? '<div class="att-grid">' + m.attachments.map(renderAttachment).join("") + "</div>" : "";
+          const reactsHtml = (m.reactions || []).length
+            ? '<div class="reactions">' + m.reactions.map(function (r) {
+                return '<span class="react-pill">' + (r.emoji_url ? '<img src="' + esc(r.emoji_url) + '" alt="">' : esc(r.emoji || "👍")) + " <span>" + (r.count || 1) + "</span></span>";
+              }).join("") + "</div>"
+            : "";
+          return '<article class="msg-row">' +
+            '<img class="msg-av" src="' + esc(u.avatar || defaultAvatar(m.author_id)) + '" alt="" onerror="this.src=\'' + defaultAvatar(m.author_id) + '\'">' +
+            '<div class="msg-body">' +
+              (m.reply_to ? '<div class="msg-reply">↩ Respondiendo a <strong>' + esc(m.reply_to.author_name || "") + "</strong>: " + esc(m.reply_to.snippet || "") + "</div>" : "") +
+              '<div class="msg-head">' +
+                '<span class="msg-name" style="color:' + esc(nameColor) + '">' + esc(u.display_name || m.author_id) + "</span>" +
+                (u.username ? '<span class="msg-at">@' + esc(u.username) + "</span>" : "") +
+                (u.is_bot ? '<span class="tag-bot">APP</span>' : "") +
+                (u.is_staff && !u.is_bot ? '<span class="tag-staff">STAFF</span>' : "") +
+                renderRoleBadge(u.role_name, u.role_color) +
+                '<span class="msg-time">' + esc(m.timestamp || "") + "</span>" +
+              "</div>" +
+              (m.content ? '<div class="msg-text">' + renderMarkdown(m.content, data) + (m.edited ? '<span class="msg-edited">(editado)</span>' : "") + "</div>" : "") +
+              embedsHtml + attsHtml + renderComponents(m.components) + reactsHtml +
+            "</div></article>";
+        }).join("") : '<div class="state-box" style="border:none;background:transparent">No hay mensajes que coincidan con el filtro actual.</div>') +
+      "</section>";
+
+    const inp = document.getElementById("q-search");
+    if (inp) {
+      inp.addEventListener("input", function (e) {
+        state.search = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const nextInp = document.getElementById("q-search");
+        if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
+      });
+    }
+  }
+
+  window.__setFilter = function (f) { state.filter = f; render(); };
+  window.__toggleAuthor = function (uid) { state.authorId = state.authorId === uid ? "" : uid; render(); };
+  window.__openLightbox = function (src) {
+    const lb = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    if (lb && img) { img.src = src; lb.classList.add("open"); }
+  };
+  window.__copyUrl = function () {
+    navigator.clipboard && navigator.clipboard.writeText(location.href).catch(function () {});
+  };
+
+  function init() {
+    try {
+      const el = document.getElementById("rekiem-embedded-data");
+      if (!el) throw new Error("No se encontraron datos embebidos del transcript.");
+      state.data = JSON.parse(el.textContent || "{}");
+      if (state.data && state.data.ticket && state.data.ticket.numero) {
+        document.title = "Ticket #" + state.data.ticket.numero + " · Rekiem Network";
+      }
+      render();
+    } catch (err) {
+      document.getElementById("app").innerHTML =
+        '<div class="state-box"><h2 style="margin:0 0 8px;color:#fda4af">No se pudo cargar la transcripción</h2>' +
+        '<p style="margin:0;font-size:0.86rem">' + esc(err.message || err) + "</p></div>";
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
